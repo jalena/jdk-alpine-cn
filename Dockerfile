@@ -14,4 +14,6 @@ COPY ./font /usr/share/fonts/win/
 RUN apk add --no-cache tzdata fontconfig ttf-dejavu ca-certificates && \
     ln -sf /usr/share/zoneinfo/Asia/Shanghai /etc/localtime && \
     echo "Asia/Shanghai" > /etc/timezone && \
-    fc-cache -fv
+    fc-cache -fv && \
+    addgroup -g 1000 -S app && \
+    adduser -u 1000 -S -G app -s /sbin/nologin app
